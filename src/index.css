@@ -1,197 +1,35 @@
+/* The only stylesheet. Typography and spacing only: default colours, no effects. */
 :root {
-  font-family: 'Asap';
-  line-height: 1.5;
-  font-weight: 300;
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.9);
-  --background-default: #020617;
-  background-color: var(--background-default);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-html {
-  width: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-/* Visible focus ring for keyboard navigation */
-:focus-visible {
-  outline: 2px solid var(--accent-secondary);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Respect users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  color-scheme: light dark;
 }
 
 body {
-  padding: 0% 5%;
-  display: flex;
-  flex-direction: column;
-  align-content: center;
-  min-height: 100vh;
-  margin-bottom: 0rem;
-  padding-bottom: 0rem;
-  overflow-x: hidden;
-}
-
-h1 {
-  font-size: 7rem;
-  line-height: 7rem;
-
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font: 1rem/1.55 system-ui, sans-serif;
 }
 
 h2 {
-  font-size: 2.2rem;
-  margin-bottom: 0rem;
+  margin-top: 2.5rem;
 }
 
-h3 {
-  font-size: 1.5rem;
+li + li {
+  margin-top: 0.5rem;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  color: white;
-  transition: border-color 0.25s;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-section {
-  margin-bottom: 5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-@media screen and (max-width: 650px) {
-
-  body,
-  html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    overflow-x: hidden;
-  }
-
-  #title {
-
-    h1 {
-      margin-bottom: 0rem;
-      line-height: normal;
-      font-size: 5rem;
-
-      #name {
-        margin-left: 0.5rem;
-        margin-bottom: 1rem;
-      }
-    }
-  }
-
-  #snippet {
-    p {
-      font-size: 1.5rem;
-    }
-
-    .words {
-      font-size: 1.5rem;
-    }
-  }
-
-  #about #skill-container {
-    flex-direction: column;
-  }
-
-  .vertical-timeline {
-    width: 90vw;
-  }
-}
-
-@media screen and ((max-width: 400px) or (max-height: 700px)) {
-  #title {
-    h1 {
-      padding-top: 1rem;
-      font-size: 3rem;
-
-      #name {
-        margin-left: 0.5rem;
-      }
-    }
-  }
-
-  #snippet {
-    padding-left: 2rem;
-
-    p {
-      font-size: 1.2rem;
-    }
-
-    .words {
-      font-size: 1.2rem;
-    }
-  }
-
-  .threecanvas {
-    height: 40vh;
-  }
-
-  .sidetray {
-    transform: translateX(500rem);
-  }
-
-  .horizontallink {
-    width: 18rem;
-  }
-
-  .horizontallink .icon {
-    padding: 0rem;
-    height: 1.7rem;
-  }
-
-  .standard-react {
-    font-size: 0.9rem;
-
-    h3 {
-      font-size: 1.3rem;
-    }
-  }
-
-  #footer {
-    padding: 0rem;
-    padding-top: 1rem;
-
-    h2 {
-      padding: 0rem;
-      font-size: 1.5rem;
-    }
-
-    span {
-      font-size: 0.9rem;
-      padding-top: 0rem;
-    }
-  }
+/* ASCII WallE: tight lines so character cells match the renderer (tools/render_ascii.py),
+   and a font size that shrinks to fit the art's ~43 columns on narrow screens. */
+.walle {
+  font-size: min(1rem, calc((100vw - 2rem) / 27));
+  line-height: 1.1;
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }

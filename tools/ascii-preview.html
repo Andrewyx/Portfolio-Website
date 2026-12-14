@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII preview</title>
+  <!-- Dev-only page: `yarn dev`, then open /tools/ascii-preview.html -->
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+    pre { line-height: 1.1; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <p>
+    <label>Theme <select id="theme"><option>auto</option><option>light</option><option>dark</option></select></label>
+    <label><input type="checkbox" id="invert"> invert ramp</label>
+    <label>fps <input type="number" id="fps" value="12" min="1" max="60" style="width:4em"></label>
+    <label><input type="checkbox" id="play" checked> play</label>
+    frame <span id="idx">0</span>
+  </p>
+  <pre id="walle"></pre>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const { walleFrames, RAMP } = await import(/* @vite-ignore */ params.get('src') ?? '/src/Components/walleFrames.ts');
+    const decode = (f, invert) => f.replace(/[1-9]/g, (d) => RAMP[invert ? RAMP.length - Number(d) : Number(d)]);
+    const $ = (id) => document.getElementById(id);
+    if (params.has('theme')) $('theme').value = params.get('theme');
+    if (params.has('invert')) $('invert').checked = true;
+    if (params.has('frame')) { $('play').checked = false; }
+    let i = Number(params.get('frame') ?? 0);
+    const draw = () => {
+      document.documentElement.dataset.theme = $('theme').value;
+      const f = walleFrames[i % walleFrames.length];
+      $('walle').textContent = decode(f, $('invert').checked);
+      $('idx').textContent = i % walleFrames.length;
+    };
+    let last = 0;
+    const tick = (t) => {
+      if ($('play').checked && t - last > 1000 / Number($('fps').value)) { i++; last = t; }
+      draw();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

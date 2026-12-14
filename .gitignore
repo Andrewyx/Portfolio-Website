@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ASCII render scratch output and browser tooling
+tools/.out/
+.playwright-mcp/
+__pycache__/
